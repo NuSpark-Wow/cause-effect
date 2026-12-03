@@ -81,7 +81,7 @@
   .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 6px}
   .copied{text-align:center;color:var(--gold);font-size:14px;min-height:20px;margin:4px 0}
   .copyhelp{text-align:center;color:var(--rose);font-size:14px;margin:0 0 6px}
-  .followup{background:var(--ox-mid);border-radius:20px;padding:20px 22px;margin-top:16px}
+  .followup{background:var(--ox-mid);border:2px solid var(--gold);border-radius:20px;padding:20px 22px;margin:0 0 6px}
   .followup h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;margin:0 0 4px;color:#FFF6EC}
   .followup .q{color:var(--rose);font-size:14px;margin:0 0 10px}
   textarea{width:100%;min-height:80px;background:var(--ox-deep);color:#FFF6EC;border:1px solid var(--ox-line);border-radius:14px;padding:12px 14px;font-family:inherit;font-size:16px;resize:vertical}
@@ -183,9 +183,15 @@
       <p class="rkicker">CAUSE &amp; EFFECT SEARCH</p>
       <h2 class="rtitle" id="rTitle"></h2>
       <div id="rBody"></div>
+      <div class="followup">
+        <h3>Want to go deeper? Ask anything about this.</h3>
+        <p class="q">Pick any part of the report, a person, a date or a number, and get a focused follow-up answer.</p>
+        <textarea id="fuQ" aria-label="Your follow-up question"></textarea>
+        <div class="fu-row"><button class="btn-gold" id="fuBtn">Ask</button></div>
+        <div id="fuList"></div>
+      </div>
 
       <div class="actions">
-        <button class="btn-gold" id="expandBtn">Expand Report</button>
         <button class="btn-ghost" id="copyBtn">Copy for Another AI</button>
         <button class="btn-ghost" id="newBtn">New Search</button>
         <button class="btn-ghost" id="topBtn">Back to Start</button>
@@ -194,13 +200,6 @@
       <p class="copyhelp">Copy for Another AI copies the whole report. Paste it into ChatGPT, Gemini or any AI for another perspective.</p>
       <p class="copied" id="copied"></p>
 
-      <div class="followup">
-        <h3>Have a question about this?</h3>
-        <p class="q">Ask anything about this topic and get a follow-up answer.</p>
-        <textarea id="fuQ" aria-label="Your follow-up question"></textarea>
-        <div class="fu-row"><button class="btn-gold" id="fuBtn">Ask</button></div>
-        <div id="fuList"></div>
-      </div>
       <p class="fine">Answers come from AI research of public sources. AI can make mistakes, so it's always good to double-check important facts, especially numbers, dates and current laws. Nothing here is legal, medical or financial advice. How much we can say depends on what sources are available.</p>
     </div>
 
@@ -284,7 +283,7 @@
     var any = p.age || p.state || p.work || p.household || p.concern || life.length;
     profile = any ? p : null;
     hide("setup"); updateProfileLine();
-    if (current && lastTopic) runSearch(lastTopic, null, expanded ? "expand" : "report");
+    if (current && lastTopic) runSearch(lastTopic, null, "report");
   };
   $("skipProfile").onclick = function(){
     profile = null;
@@ -355,7 +354,6 @@
     if (j.think_about) h += '<div class="think"><h2>Just Think About...</h2><p>' + inline(j.think_about) + "</p></div>";
     $("rBody").innerHTML = h;
     Array.prototype.forEach.call(document.querySelectorAll("#rBody .chg"), function(b){ b.onclick = openSetup; });
-    $("expandBtn").textContent = expanded ? "Standard Report" : "Expand Report";
     $("fuList").innerHTML = ""; $("fuQ").value = ""; $("copied").textContent = "";
     show("results");
     $("results").scrollIntoView({behavior:"smooth", block:"start"});
@@ -393,10 +391,6 @@
 
   $("stopBtn").onclick = function(){ if (controller) controller.abort(); };
 
-  $("expandBtn").onclick = function(){
-    if (!lastTopic) return;
-    runSearch(lastTopic, null, expanded ? "report" : "expand");
-  };
 
   $("copyBtn").onclick = function(){
     var text = "Review, double-check, and add another perspective to this Cause & Effect Search report from Learn...Wow!:\n\n" + plainReport();
