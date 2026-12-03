@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cause &amp; Effect Search: Why Should I Care? | Learn...Wow!</title>
+<title>Cause &amp; Effect Search: Why It Matters to You | Learn...Wow!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -107,7 +107,7 @@
 <div class="wrap">
   <div class="card" id="top">
     <p class="eyebrow">LEARN...WOW! CAUSE &amp; EFFECT SEARCH</p>
-    <h1>Why Should I Care?</h1>
+    <h1>Why It Matters to You</h1>
     <p class="sub">Search any event, invention, law, trend or idea. See what caused it, how it changed the world and the US, and how it reaches you.</p>
 
     <div class="searchrow">
@@ -256,9 +256,10 @@
       $("profileLine").innerHTML = "Tailored for: " + esc(profileSummary()) + ' <button id="editProfile">Change my answers</button>';
       show("profileLine");
       $("editProfile").onclick = openSetup;
-      $("setupToggle").textContent = "Change my answers";
+      hide("setupToggle");
     } else {
       hide("profileLine");
+      show("setupToggle");
       $("setupToggle").textContent = "Make it about you (optional)";
     }
   }
