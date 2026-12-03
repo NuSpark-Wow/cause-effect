@@ -16,7 +16,7 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:transparent;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
   .wrap{max-width:980px;margin:0 auto;padding:0}
-  .card{background:linear-gradient(180deg,#5A222C 0%,#3E141B 100%);border-radius:18px;padding:30px 28px 28px;color:#FFF6EC;min-height:342px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+  .card{background:linear-gradient(180deg,#5A222C 0%,#3E141B 100%);border-radius:18px;padding:30px 28px 28px;color:#FFF6EC;min-height:max(342px,100vh);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}.inner{width:100%}
   .eyebrow{text-align:center;font-weight:600;font-size:13px;letter-spacing:3px;color:var(--gold);margin:0 0 10px}
   h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:40px;line-height:1.12;text-align:center;margin:0 0 8px;color:#FFF6EC}
   .sub{font-size:18px;text-align:center;color:var(--rose);margin:0 auto 22px;max-width:640px;line-height:1.45}
@@ -106,6 +106,7 @@
 <body>
 <div class="wrap">
   <div class="card" id="top">
+   <div class="inner" id="inner">
     <p class="eyebrow">LEARN...WOW! CAUSE &amp; EFFECT SEARCH</p>
     <h1>Why It Matters to You</h1>
     <p class="sub">See what caused it, how it changed the world, and how it reaches you.</p>
@@ -203,6 +204,7 @@
       <p class="fine">Answers come from AI research of public sources. AI can make mistakes, so it's always good to double-check important facts, especially numbers, dates and current laws. Nothing here is legal, medical or financial advice. How much we can say depends on what sources are available.</p>
     </div>
 
+   </div>
   </div>
 </div>
 
@@ -210,9 +212,11 @@
 (function(){
   var API = "/api/cause";
   function sendHeight(){
-    try { window.parent.postMessage({ ceToolHeight: Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height) }, "*"); } catch (e) {}
+    var inner = document.getElementById("inner");
+    var h = Math.ceil(inner.getBoundingClientRect().height) + 58;
+    try { window.parent.postMessage({ ceToolHeight: Math.max(342, h) }, "*"); } catch (e) {}
   }
-  if (window.ResizeObserver) { new ResizeObserver(sendHeight).observe(document.querySelector(".wrap")); }
+  if (window.ResizeObserver) { new ResizeObserver(sendHeight).observe(document.getElementById("inner")); }
   window.addEventListener("load", sendHeight);
   var STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
   var $ = function(id){ return document.getElementById(id); };
