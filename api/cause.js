@@ -110,14 +110,47 @@ async function callClaude(system, userMsg, useSearch, maxTokens) {
     throw new Error("Anthropic " + r.status + ": " + t.slice(0, 300));
   }
   const data = await r.json();
-  return (data.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
+  // Web search splits the answer into several text pieces; join them with nothing in between
+  return (data.content || []).filter(b => b.type === "text").map(b => b.text).join("").trim();
+}
+
+// Escapes raw line breaks and tabs that land inside JSON strings
+function repairJSON(s) {
+  let out = "", inStr = false, esc = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (inStr) {
+      if (esc) { out += c; esc = false; continue; }
+      if (c === "\\") { out += c; esc = true; continue; }
+      if (c === '"') { inStr = false; out += c; continue; }
+      if (c === "\n") { out += "\\n"; continue; }
+      if (c === "\r") { continue; }
+      if (c === "\t") { out += "\\t"; continue; }
+      out += c;
+    } else {
+      if (c === '"') inStr = true;
+      out += c;
+    }
+  }
+  return out.replace(/,\s*([}\]])/g, "$1");
 }
 
 function parseJSON(text) {
-  const start = text.indexOf("{");
-  const end = text.lastIndexOf("}");
+  const t = String(text || "").replace(/```json|```/g, "");
+  const start = t.indexOf("{");
+  const end = t.lastIndexOf("}");
   if (start === -1 || end === -1) return null;
-  try { return JSON.parse(text.slice(start, end + 1)); } catch (e) { return null; }
+  const raw = t.slice(start, end + 1);
+  try { return JSON.parse(raw); } catch (e) {}
+  try { return JSON.parse(repairJSON(raw)); } catch (e) {}
+  return null;
+}
+
+// Last resort: ask a fast model to turn the reply into clean JSON (no web search)
+async function fixWithModel(text) {
+  const sys = "You convert text into valid JSON. Keep every word of the content. Return ONLY the JSON object, nothing else.";
+  const out = await callClaude(sys, "Turn this into the valid JSON object it was meant to be:\n\n" + text.slice(0, 20000), false, 6000);
+  return parseJSON(out);
 }
 
 module.exports = async (req, res) => {
@@ -173,7 +206,8 @@ Return ONLY JSON: {"answer":"...","sources":[{"name":"...","url":"..."}]}`;
     msg += `\n${profileText(profile)}\nToday's date: ${new Date().toISOString().slice(0, 10)}`;
 
     const out = await callClaude(sys, msg, true, mode === "expand" ? 6000 : 3500);
-    const j = parseJSON(out);
+    let j = parseJSON(out);
+    if (!j && out) { try { j = await fixWithModel(out); } catch (e) { j = null; } }
     if (!j) {
       res.status(502).json({ error: "The research came back in an unexpected format. Try again." });
       return;
