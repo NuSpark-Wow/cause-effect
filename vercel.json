@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/cause.js": { "maxDuration": 120 }
+  }
+}

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cause &amp; Effect Search: Why Should I Care? | Learn...Wow!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ox:#4A1A22; --ox-deep:#2E0F14; --ox-mid:#5E2630; --ox-line:#7A3A44;
+    --gold:#E8B04A; --gold-dark:#3A1A08; --cream:#FBF7F2; --cream-2:#F3EAE0;
+    --ink:#2A1A1C; --ink-soft:#5C4A4D; --rose:#E9CFCF;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:transparent;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+  .wrap{max-width:980px;margin:0 auto;padding:16px}
+  .card{background:var(--ox);border-radius:28px;padding:40px 32px 32px;color:#FFF6EC}
+  .eyebrow{text-align:center;font-weight:600;font-size:14px;letter-spacing:5px;color:var(--gold);margin:0 0 12px}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;text-align:center;margin:0 0 10px;color:#FFF6EC}
+  .sub{font-size:19px;text-align:center;color:var(--rose);margin:0 auto 28px;max-width:640px;line-height:1.5}
+  .searchrow{display:flex;align-items:center;gap:8px;background:var(--ox-deep);border:1.5px solid var(--ox-line);border-radius:999px;padding:8px 8px 8px 22px}
+  .searchrow input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#FFF6EC;font-size:18px;font-family:inherit;padding:10px 0}
+  .btn-gold{background:var(--gold);color:var(--gold-dark);border:0;border-radius:999px;font-family:inherit;font-weight:600;font-size:18px;padding:14px 30px;cursor:pointer}
+  .btn-gold:hover{filter:brightness(1.05)}
+  .helper{text-align:center;color:var(--rose);font-size:15px;margin:12px 0 0}
+  .setup-toggle{display:block;margin:22px auto 0;background:transparent;border:1.5px solid var(--ox-line);color:var(--gold);border-radius:999px;padding:10px 22px;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer}
+  .setup{margin-top:18px;background:var(--ox-mid);border-radius:20px;padding:22px}
+  .setup h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0 0 6px;font-size:22px;color:#FFF6EC}
+  .setup h3 span{font-family:Inter,sans-serif;font-size:14px;font-weight:500;color:var(--gold);margin-left:6px}
+  .setup p{margin:0 0 6px;color:var(--rose);font-size:15px;line-height:1.5}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+  .field label{display:block;font-size:14px;font-weight:600;color:var(--gold);margin:0 0 6px}
+  .field .q{font-size:13px;color:var(--rose);margin:0 0 6px}
+  select{width:100%;background:var(--ox-deep);color:#FFF6EC;border:1px solid var(--ox-line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--ox-deep);color:#FFF6EC;border:1px solid var(--ox-line);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+  .chip.on{background:var(--gold);color:var(--gold-dark);border-color:var(--gold);font-weight:600}
+  .setup-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+  .btn-ghost{background:transparent;color:#FFF6EC;border:1.5px solid var(--ox-line);border-radius:999px;padding:12px 22px;font-family:inherit;font-weight:500;font-size:15px;cursor:pointer}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .profile-line{text-align:center;color:var(--rose);font-size:14px;margin:14px 0 0}
+  .profile-line button{background:none;border:0;color:var(--gold);text-decoration:underline;cursor:pointer;font-family:inherit;font-size:14px}
+
+  .status{margin-top:26px;background:var(--ox-mid);border-radius:20px;padding:22px;text-align:center;color:#FFF6EC}
+  .status .msg{font-size:17px;margin:0 0 14px}
+  .dots span{display:inline-block;width:9px;height:9px;margin:0 4px;border-radius:50%;background:var(--gold);animation:b 1.2s infinite ease-in-out}
+  .dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+  @keyframes b{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+  .clarify{margin-top:26px;background:var(--ox-mid);border-radius:20px;padding:22px}
+  .clarify p{margin:0 0 12px;font-size:17px;color:#FFF6EC}
+  .error{margin-top:22px;background:#3a0c12;border:1px solid #a04a55;border-radius:16px;padding:16px;color:#FFE3E3;text-align:center}
+
+  .results{margin-top:28px}
+  .rtitle{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:32px;text-align:center;margin:0 0 6px;color:#FFF6EC}
+  .rkicker{text-align:center;color:var(--gold);font-size:13px;letter-spacing:4px;font-weight:600;margin:0 0 18px}
+  .thennow{background:var(--ox-deep);border:1.5px solid var(--gold);border-radius:16px;padding:14px 18px;margin:0 0 16px;color:#FFF6EC;font-size:16px;line-height:1.6}
+  .thennow b{color:var(--gold)}
+  .panel{background:var(--cream);border-radius:20px;padding:22px 24px;margin:0 0 14px;color:var(--ink)}
+  .panel .ph{display:flex;align-items:baseline;gap:12px;margin:0 0 10px}
+  .panel .num{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--ox);font-size:28px;line-height:1}
+  .panel h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;margin:0;color:var(--ox)}
+  .panel .body{font-size:17px;line-height:1.7}
+  .panel .body p{margin:0 0 12px}
+  .panel .body ul{margin:0 0 12px;padding-left:22px}
+  .panel .body li{margin:0 0 6px}
+  .panel .body strong{color:var(--ox)}
+  .tailor{background:var(--cream-2);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--ink-soft);margin:0 0 12px}
+  .tailor button{background:none;border:0;color:var(--ox);font-weight:600;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:14px}
+  .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.3px;border-radius:999px;padding:2px 10px;margin:0 2px;vertical-align:2px}
+  .tag.debate{background:#F6E2C0;color:#6B4208}
+  .tag.unfold{background:#E8DDF0;color:#4A2A63}
+  .sources{border-top:1px solid #E6D9CC;margin-top:12px;padding-top:10px;font-size:13px;color:var(--ink-soft)}
+  .sources a{color:var(--ox)}
+  .bottom{background:var(--ox-deep);border:2px solid var(--gold);border-radius:20px;padding:20px 24px;margin:0 0 14px;color:#FFF6EC}
+  .bottom h2,.think h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;margin:0 0 8px;color:var(--gold)}
+  .bottom p{margin:0;font-size:18px;line-height:1.6}
+  .think{background:var(--ox-mid);border-radius:20px;padding:20px 24px;margin:0 0 14px;color:#FFF6EC}
+  .think p{margin:0;font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.55;font-style:italic}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 6px}
+  .copied{text-align:center;color:var(--gold);font-size:14px;min-height:20px;margin:4px 0}
+  .copyhelp{text-align:center;color:var(--rose);font-size:14px;margin:0 0 6px}
+  .followup{background:var(--ox-mid);border-radius:20px;padding:20px 22px;margin-top:16px}
+  .followup h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;margin:0 0 4px;color:#FFF6EC}
+  .followup .q{color:var(--rose);font-size:14px;margin:0 0 10px}
+  textarea{width:100%;min-height:80px;background:var(--ox-deep);color:#FFF6EC;border:1px solid var(--ox-line);border-radius:14px;padding:12px 14px;font-family:inherit;font-size:16px;resize:vertical}
+  .fu-row{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}
+  .fu-answer{background:var(--cream);color:var(--ink);border-radius:16px;padding:18px 20px;margin-top:14px;font-size:16px;line-height:1.7}
+  .fu-answer .you{font-weight:600;color:var(--ox);margin:0 0 8px}
+  .fu-answer p{margin:0 0 10px}
+  .fu-answer strong{color:var(--ox)}
+  .fine{text-align:center;color:var(--rose);font-size:13px;line-height:1.5;margin:22px auto 0;max-width:720px}
+  .hidden{display:none !important}
+  @media (max-width:640px){
+    .card{padding:30px 16px 24px;border-radius:22px}
+    h1{font-size:34px}
+    .sub{font-size:17px}
+    .searchrow{padding:6px 6px 6px 16px}
+    .btn-gold{padding:12px 18px;font-size:16px}
+    .panel{padding:18px}
+    .rtitle{font-size:26px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="top">
+    <p class="eyebrow">LEARN...WOW! CAUSE &amp; EFFECT SEARCH</p>
+    <h1>Why Should I Care?</h1>
+    <p class="sub">Search any event, invention, law, trend or idea. See what caused it, how it changed the world and the US, and how it reaches you.</p>
+
+    <div class="searchrow">
+      <input id="topic" type="text" aria-label="Search a topic" autocomplete="off">
+      <button class="btn-gold" id="goBtn">Search</button>
+    </div>
+    <p class="helper">Type any topic from history or today, then press Search.</p>
+
+    <button class="setup-toggle" id="setupToggle">Make it about you (optional)</button>
+    <p class="profile-line hidden" id="profileLine"></p>
+
+    <div class="setup hidden" id="setup">
+      <h3>Make it about you <span>(optional)</span></h3>
+      <p>Answer a few quick questions and the <b>"Me"</b> part of every answer will be tailored to your age, state, work and life stage. The facts stay the same. What changes is which effects we show you first.</p>
+      <p>Nothing is saved. Your answers last only for this visit.</p>
+      <div class="grid">
+        <div class="field">
+          <label for="pAge">Age range</label>
+          <select id="pAge"><option value="">Choose</option><option>Under 18</option><option>18-29</option><option>30-49</option><option>50-64</option><option>65+</option></select>
+        </div>
+        <div class="field">
+          <label for="pState">State</label>
+          <select id="pState"><option value="">Choose</option></select>
+        </div>
+        <div class="field">
+          <label for="pWork">Work field</label>
+          <select id="pWork"><option value="">Choose</option><option>Business</option><option>Healthcare</option><option>Education</option><option>Trades</option><option>Tech</option><option>Government</option><option>Other</option></select>
+        </div>
+        <div class="field">
+          <label for="pHouse">Household</label>
+          <select id="pHouse"><option value="">Choose</option><option>Live alone</option><option>Partner</option><option>Kids at home</option><option>Caring for a parent</option></select>
+        </div>
+        <div class="field">
+          <label>Life stage</label>
+          <p class="q">Pick any that apply.</p>
+          <div class="chips" id="pLife">
+            <button class="chip" data-v="Student">Student</button>
+            <button class="chip" data-v="Working">Working</button>
+            <button class="chip" data-v="Parent">Parent</button>
+            <button class="chip" data-v="Retired">Retired</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pConcern">Biggest everyday concern</label>
+          <select id="pConcern"><option value="">Choose</option><option>Money</option><option>Health</option><option>Family</option><option>Career</option><option>Safety</option></select>
+        </div>
+      </div>
+      <div class="setup-actions">
+        <button class="btn-gold" id="saveProfile">Personalize my answers</button>
+        <button class="btn-ghost" id="skipProfile">Skip, show me general answers</button>
+      </div>
+    </div>
+
+    <div class="status hidden" id="status">
+      <p class="msg" id="statusMsg">Researching the causes...</p>
+      <div class="dots"><span></span><span></span><span></span></div>
+      <div class="actions"><button class="btn-ghost" id="stopBtn">Stop</button></div>
+    </div>
+
+    <div class="clarify hidden" id="clarify">
+      <p id="clarifyQ"></p>
+      <p style="font-size:14px;color:var(--rose);margin:-4px 0 10px">Type your answer below, then press Continue.</p>
+      <div class="searchrow">
+        <input id="clarifyA" type="text" aria-label="Your answer" autocomplete="off">
+        <button class="btn-gold" id="clarifyBtn">Continue</button>
+      </div>
+    </div>
+
+    <div class="error hidden" id="error"></div>
+
+    <div class="results hidden" id="results">
+      <p class="rkicker">CAUSE &amp; EFFECT SEARCH</p>
+      <h2 class="rtitle" id="rTitle"></h2>
+      <div id="rBody"></div>
+
+      <div class="actions">
+        <button class="btn-gold" id="expandBtn">Expand Report</button>
+        <button class="btn-ghost" id="copyBtn">Copy for Another AI</button>
+        <button class="btn-ghost" id="newBtn">New Search</button>
+        <button class="btn-ghost" id="topBtn">Back to Start</button>
+        <button class="btn-ghost" id="closeBtn">Close</button>
+      </div>
+      <p class="copyhelp">Copy for Another AI copies the whole report. Paste it into ChatGPT, Gemini or any AI for another perspective.</p>
+      <p class="copied" id="copied"></p>
+
+      <div class="followup">
+        <h3>Have a question about this?</h3>
+        <p class="q">Ask anything about this topic and get a follow-up answer.</p>
+        <textarea id="fuQ" aria-label="Your follow-up question"></textarea>
+        <div class="fu-row"><button class="btn-gold" id="fuBtn">Ask</button></div>
+        <div id="fuList"></div>
+      </div>
+    </div>
+
+    <p class="fine">Answers come from AI research of public sources. AI can make mistakes, so it's always good to double-check important facts, especially numbers, dates and current laws. Nothing here is legal, medical or financial advice. How much we can say depends on what sources are available.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var API = "/api/cause";
+  var STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
+  var $ = function(id){ return document.getElementById(id); };
+  var profile = null, current = null, lastTopic = "", controller = null, timer = null, expanded = false;
+
+  STATES.forEach(function(s){ var o = document.createElement("option"); o.textContent = s; $("pState").appendChild(o); });
+
+  function show(id){ $(id).classList.remove("hidden"); }
+  function hide(id){ $(id).classList.add("hidden"); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  function inline(s){
+    s = esc(s);
+    s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/\[Historians debate this\]/gi, '<span class="tag debate">Historians debate this</span>');
+    s = s.replace(/\[Still unfolding\]/gi, '<span class="tag unfold">Still unfolding</span>');
+    return s;
+  }
+  function md(text){
+    var blocks = String(text || "").split(/\n\s*\n/);
+    return blocks.map(function(b){
+      var lines = b.split("\n").filter(function(l){ return l.trim(); });
+      if (lines.length && lines.every(function(l){ return /^\s*[-•*]\s+/.test(l); })) {
+        return "<ul>" + lines.map(function(l){ return "<li>" + inline(l.replace(/^\s*[-•*]\s+/, "")) + "</li>"; }).join("") + "</ul>";
+      }
+      return "<p>" + inline(lines.join(" ")) + "</p>";
+    }).join("");
+  }
+  function srcHTML(list){
+    if (!list || !list.length) return "";
+    var items = list.slice(0, 4).map(function(s){
+      var name = esc(s.name || s.url || "Source");
+      if (s.url && /^https?:\/\//i.test(s.url)) return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + name + "</a>";
+      return name;
+    });
+    return '<div class="sources">Sources: ' + items.join(" · ") + "</div>";
+  }
+
+  function profileSummary(){
+    if (!profile) return "";
+    var bits = [profile.age, profile.state].concat(profile.life || []).concat([profile.work, profile.household, profile.concern]).filter(Boolean);
+    return bits.join(" · ");
+  }
+  function updateProfileLine(){
+    if (profile && profileSummary()) {
+      $("profileLine").innerHTML = "Tailored for: " + esc(profileSummary()) + ' <button id="editProfile">Change my answers</button>';
+      show("profileLine");
+      $("editProfile").onclick = openSetup;
+      $("setupToggle").textContent = "Change my answers";
+    } else {
+      hide("profileLine");
+      $("setupToggle").textContent = "Make it about you (optional)";
+    }
+  }
+  function openSetup(){ show("setup"); $("setup").scrollIntoView({behavior:"smooth", block:"center"}); }
+
+  $("setupToggle").onclick = function(){ $("setup").classList.contains("hidden") ? openSetup() : hide("setup"); };
+  Array.prototype.forEach.call(document.querySelectorAll("#pLife .chip"), function(c){
+    c.onclick = function(){ c.classList.toggle("on"); };
+  });
+  $("saveProfile").onclick = function(){
+    var life = Array.prototype.map.call(document.querySelectorAll("#pLife .chip.on"), function(c){ return c.getAttribute("data-v"); });
+    var p = { age:$("pAge").value, state:$("pState").value, work:$("pWork").value, household:$("pHouse").value, concern:$("pConcern").value, life:life };
+    var any = p.age || p.state || p.work || p.household || p.concern || life.length;
+    profile = any ? p : null;
+    hide("setup"); updateProfileLine();
+    if (current && lastTopic) runSearch(lastTopic, null, expanded ? "expand" : "report");
+  };
+  $("skipProfile").onclick = function(){
+    profile = null;
+    ["pAge","pState","pWork","pHouse","pConcern"].forEach(function(id){ $(id).value = ""; });
+    Array.prototype.forEach.call(document.querySelectorAll("#pLife .chip"), function(c){ c.classList.remove("on"); });
+    hide("setup"); updateProfileLine();
+  };
+
+  var MSGS = ["Researching the causes...","Tracing the effects around the world...","Checking what changed in the US...","Connecting it to everyday life...","Double-checking dates and numbers...","Writing the bottom line..."];
+  function startStatus(){
+    var i = 0; $("statusMsg").textContent = MSGS[0]; show("status");
+    clearInterval(timer);
+    timer = setInterval(function(){ i = (i + 1) % MSGS.length; $("statusMsg").textContent = MSGS[i]; }, 4500);
+  }
+  function stopStatus(){ clearInterval(timer); hide("status"); }
+
+  function post(body){
+    controller = new AbortController();
+    return fetch(API, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body), signal:controller.signal })
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.error || "Something went wrong."); return j; }); });
+  }
+
+  function friendly(e){
+    var m = (e && e.message) || "";
+    if (!m || /failed to fetch|networkerror|load failed/i.test(m)) return "Couldn't reach the research engine. Check your connection and try again.";
+    return m;
+  }
+  function showError(msg){ $("error").textContent = msg; show("error"); }
+
+  function runSearch(topic, clarifyAnswer, mode){
+    hide("error"); hide("clarify");
+    if (mode !== "expand") { hide("results"); }
+    startStatus();
+    $("status").scrollIntoView({behavior:"smooth", block:"center"});
+    post({ mode: mode || "report", topic: topic, clarifyAnswer: clarifyAnswer || "", profile: profile })
+      .then(function(j){
+        stopStatus();
+        if (j.clarify) { $("clarifyQ").textContent = j.clarify; $("clarifyA").value = ""; show("clarify"); $("clarifyA").focus(); return; }
+        if (j.notice) { showError(j.notice); return; }
+        current = j; expanded = (mode === "expand");
+        render(j);
+      })
+      .catch(function(e){
+        stopStatus();
+        if (e.name === "AbortError") { showError("Search stopped. Press Search to try again."); return; }
+        showError(friendly(e));
+      });
+  }
+
+  function panel(n, title, data, extra){
+    data = data || {};
+    return '<div class="panel"><div class="ph"><span class="num">' + n + '</span><h2>' + title + '</h2></div>' + (extra || "") +
+      '<div class="body">' + md(data.text) + "</div>" + srcHTML(data.sources) + "</div>";
+  }
+
+  function render(j){
+    $("rTitle").textContent = j.title || lastTopic;
+    var tailor = profile && profileSummary()
+      ? '<div class="tailor">Tailored for: ' + esc(profileSummary()) + ' <button class="chg">Change my answers</button></div>'
+      : '<div class="tailor">General answer. <button class="chg">Personalize anytime</button></div>';
+    var h = "";
+    if (j.then_vs_now) h += '<div class="thennow"><b>Then vs. Now:</b> ' + inline(j.then_vs_now) + "</div>";
+    h += panel(1, "The Cause", j.cause);
+    h += panel(2, "The World", j.world);
+    h += panel(3, "The US", j.us);
+    h += panel(4, "Me", j.me, tailor);
+    if (j.bottom_line) h += '<div class="bottom"><h2>Bottom Line</h2><p>' + inline(j.bottom_line) + "</p></div>";
+    if (j.think_about) h += '<div class="think"><h2>Just Think About...</h2><p>' + inline(j.think_about) + "</p></div>";
+    $("rBody").innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll("#rBody .chg"), function(b){ b.onclick = openSetup; });
+    $("expandBtn").textContent = expanded ? "Standard Report" : "Expand Report";
+    $("fuList").innerHTML = ""; $("fuQ").value = ""; $("copied").textContent = "";
+    show("results");
+    $("results").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  function plainReport(){
+    if (!current) return "";
+    var j = current, out = [];
+    function strip(s){ return String(s || "").replace(/\*\*/g, ""); }
+    function sec(t, d){ if (!d) return; out.push(t.toUpperCase()); out.push(strip(d.text)); if (d.sources && d.sources.length) out.push("Sources: " + d.sources.map(function(s){ return (s.name || "") + (s.url ? " (" + s.url + ")" : ""); }).join("; ")); out.push(""); }
+    out.push("CAUSE & EFFECT SEARCH: " + strip(j.title || lastTopic)); out.push("");
+    if (j.then_vs_now) { out.push("THEN VS. NOW: " + strip(j.then_vs_now)); out.push(""); }
+    sec("The Cause", j.cause); sec("The World", j.world); sec("The US", j.us); sec("Me", j.me);
+    if (j.bottom_line) { out.push("BOTTOM LINE"); out.push(strip(j.bottom_line)); out.push(""); }
+    if (j.think_about) { out.push("JUST THINK ABOUT..."); out.push(strip(j.think_about)); }
+    return out.join("\n");
+  }
+
+  function go(){
+    var t = $("topic").value.trim();
+    if (!t) { showError("Type a topic first, then press Search."); $("topic").focus(); return; }
+    lastTopic = t; expanded = false; runSearch(t, null, "report");
+  }
+  $("goBtn").onclick = go;
+  $("topic").addEventListener("keydown", function(e){ if (e.key === "Enter") go(); });
+  $("topic").addEventListener("input", function(){ hide("error"); });
+
+  function cont(){
+    var a = $("clarifyA").value.trim();
+    if (!a) { showError("Type your answer first, then press Continue."); return; }
+    runSearch(lastTopic, a, "report");
+  }
+  $("clarifyBtn").onclick = cont;
+  $("clarifyA").addEventListener("keydown", function(e){ if (e.key === "Enter") cont(); });
+
+  $("stopBtn").onclick = function(){ if (controller) controller.abort(); };
+
+  $("expandBtn").onclick = function(){
+    if (!lastTopic) return;
+    runSearch(lastTopic, null, expanded ? "report" : "expand");
+  };
+
+  $("copyBtn").onclick = function(){
+    var text = "Review, double-check, and add another perspective to this Cause & Effect Search report from Learn...Wow!:\n\n" + plainReport();
+    function done(){ $("copied").textContent = "Copied. Paste it into ChatGPT, Gemini or any AI."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(text); done(); });
+    } else { fallback(text); done(); }
+  };
+  function fallback(text){
+    var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function resetAll(){
+    if (controller) controller.abort();
+    stopStatus(); hide("results"); hide("clarify"); hide("error");
+    current = null; expanded = false; lastTopic = "";
+    $("topic").value = ""; $("rBody").innerHTML = ""; $("fuList").innerHTML = "";
+  }
+  $("newBtn").onclick = function(){ resetAll(); $("top").scrollIntoView({behavior:"smooth"}); $("topic").focus(); };
+  $("topBtn").onclick = function(){ $("top").scrollIntoView({behavior:"smooth"}); };
+  $("closeBtn").onclick = function(){ hide("results"); $("top").scrollIntoView({behavior:"smooth"}); };
+
+  $("fuBtn").onclick = function(){
+    var q = $("fuQ").value.trim();
+    if (!q) { $("fuQ").focus(); return; }
+    var box = document.createElement("div"); box.className = "fu-answer";
+    box.innerHTML = '<p class="you">You asked: ' + esc(q) + '</p><div class="dots"><span></span><span></span><span></span></div>';
+    $("fuList").appendChild(box); $("fuQ").value = "";
+    post({ mode:"followup", topic:lastTopic, question:q, reportText:plainReport(), profile:profile })
+      .then(function(j){ box.innerHTML = '<p class="you">You asked: ' + esc(q) + "</p>" + md(j.answer) + srcHTML(j.sources); })
+      .catch(function(e){ box.innerHTML = '<p class="you">You asked: ' + esc(q) + "</p><p>" + esc(e.name === "AbortError" ? "Stopped." : friendly(e)) + "</p>"; });
+  };
+})();
+</script>
+</body>
+</html>
